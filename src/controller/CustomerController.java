@@ -1,10 +1,14 @@
 package controller;
 
 import Model.Customer;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+
 import java.util.ArrayList;
 
 public class CustomerController {
@@ -26,11 +30,25 @@ public class CustomerController {
         String address = txtAddress.getText();
         Customer customer = new Customer(name,phoneNo,email,address);
         customerArrayList.add(customer);
-        System.out.println(customerArrayList);
+        loadTable();
     }
 
     public void btnLoadCustomerOnAction(ActionEvent actionEvent) {
+        loadTable();
+    }
 
+    private void loadTable(){
+        colName.setCellValueFactory(new PropertyValueFactory<>("name"));
+        colPhoneNo.setCellValueFactory(new PropertyValueFactory<>("phoneNo"));
+        colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
+        colAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
+
+        ObservableList<Customer> customerObservableList = FXCollections.observableArrayList();
+
+        customerArrayList.forEach(customer -> {
+            customerObservableList.add(customer);
+        });
+        tblCustomerView.setItems(customerObservableList);
     }
 
 
