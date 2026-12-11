@@ -6,6 +6,9 @@ public class Customer {
     private String email;
     private String address;
 
+    public Customer() {
+    }
+
     public Customer(String name, String phoneNo, String email, String address) {
         this.name = name;
         this.phoneNo = phoneNo;
@@ -43,5 +46,15 @@ public class Customer {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    @Override
+    public String toString() {
+        return "Customer{" +
+                "name='" + name + '\'' +
+                ", phoneNo='" + phoneNo + '\'' +
+                ", email='" + email + '\'' +
+                ", address='" + address + '\'' +
+                '}';
     }
 }

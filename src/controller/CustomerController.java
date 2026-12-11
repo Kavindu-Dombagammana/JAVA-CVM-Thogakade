@@ -1,9 +1,11 @@
 package controller;
 
+import Model.Customer;
 import javafx.event.ActionEvent;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import java.util.ArrayList;
 
 public class CustomerController {
     public TextField txtName;
@@ -16,9 +18,20 @@ public class CustomerController {
     public TableColumn colEmail;
     public TableColumn colAddress;
 
-    public void btnLoadCustomerOnAction(ActionEvent actionEvent) {
+    ArrayList<Customer> customerArrayList = new ArrayList<Customer>();
+    public void btnAddCustomerOnAction(ActionEvent actionEvent) {
+        String name = txtName.getText();
+        String phoneNo = txtPhoneNo.getText();
+        String email = txtEmail.getText();
+        String address = txtAddress.getText();
+        Customer customer = new Customer(name,phoneNo,email,address);
+        customerArrayList.add(customer);
+        System.out.println(customerArrayList);
     }
 
-    public void btnAddCustomerOnAction(ActionEvent actionEvent) {
+    public void btnLoadCustomerOnAction(ActionEvent actionEvent) {
+
     }
+
+
 }
